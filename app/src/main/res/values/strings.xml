@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Química Wallpaper</string>
+    <string name="wallpaper_name">Química de Partículas</string>
+    <string name="wallpaper_desc">Toca para crear átomos, arrastra para forzar reacciones, agita para limpiar.</string>
+
+    <string name="setting_style_title">ESTILO DE MOLÉCULAS</string>
+    <string name="setting_style_circles">Esferas</string>
+    <string name="setting_style_circles_desc">Cada molécula es un círculo con su fórmula, como los átomos base.</string>
+    <string name="setting_style_bonds">Enlaces</string>
+    <string name="setting_style_bonds_desc">Las moléculas muestran sus átomos unidos por enlaces (H₂O como una molécula real) y rotan lentamente.</string>
+
+    <string name="setting_touch_title">INTERACCIÓN</string>
+    <string name="setting_drag_reacts">Arrastrar garantiza la reacción</string>
+    <string name="setting_drag_reacts_desc">Al soltar una partícula arrastrada contra otra compatible, siempre reaccionan. Desactivado: 85% de probabilidad, como los choques libres.</string>
+
+    <string name="setting_bg_title">FONDO</string>
+    <string name="setting_bg_desc">Usa una foto del dispositivo como fondo. Se recorta para llenar la pantalla y se oscurece un poco para que las partículas y las fórmulas se lean.</string>
+    <string name="setting_bg_pick">Elegir imagen del dispositivo</string>
+    <string name="setting_bg_clear">Quitar imagen</string>
+    <string name="setting_bg_none">Sin imagen: fondo de color sólido.</string>
+    <string name="setting_bg_selected">Imagen: %1$s</string>
+    <string name="setting_bg_selected_generic">Imagen seleccionada.</string>
+    <string name="bg_pick_error">No se pudo abrir el selector de imágenes en este dispositivo.</string>
+    <string name="bg_no_persist">No se pudo conservar el acceso a la imagen: puede perderse al reiniciar el móvil.</string>
+
+    <string name="btn_apply">Establecer como fondo de pantalla</string>
+    <string name="apply_error">No se pudo abrir el selector de fondos animados en este dispositivo.</string>
+</resources>

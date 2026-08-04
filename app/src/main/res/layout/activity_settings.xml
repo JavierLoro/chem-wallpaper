@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0B1020"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/app_name"
+            android:textColor="#CDD8F2"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/wallpaper_desc"
+            android:textColor="#6B7AA3"
+            android:textSize="14sp" />
+
+        <!-- Estilo de moléculas -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:text="@string/setting_style_title"
+            android:textColor="#FFD166"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.1" />
+
+        <RadioGroup
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp">
+
+            <RadioButton
+                android:id="@+id/radioCircles"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingVertical="10dp"
+                android:text="@string/setting_style_circles"
+                android:textColor="#CDD8F2"
+                android:buttonTint="#FFD166" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="34dp"
+                android:paddingEnd="0dp"
+                android:text="@string/setting_style_circles_desc"
+                android:textColor="#6B7AA3"
+                android:textSize="12sp" />
+
+            <RadioButton
+                android:id="@+id/radioBonds"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingVertical="10dp"
+                android:text="@string/setting_style_bonds"
+                android:textColor="#CDD8F2"
+                android:buttonTint="#FFD166" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="34dp"
+                android:paddingEnd="0dp"
+                android:text="@string/setting_style_bonds_desc"
+                android:textColor="#6B7AA3"
+                android:textSize="12sp" />
+        </RadioGroup>
+
+        <!-- Arrastre -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:text="@string/setting_touch_title"
+            android:textColor="#FFD166"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.1" />
+
+        <Switch
+            android:id="@+id/switchDragReacts"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:paddingVertical="10dp"
+            android:text="@string/setting_drag_reacts"
+            android:textColor="#CDD8F2"
+            android:thumbTint="#FFD166" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/setting_drag_reacts_desc"
+            android:textColor="#6B7AA3"
+            android:textSize="12sp" />
+
+        <!-- Fondo -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:text="@string/setting_bg_title"
+            android:textColor="#FFD166"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.1" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/setting_bg_desc"
+            android:textColor="#6B7AA3"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/txtBgStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:textColor="#CDD8F2"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/btnPickBg"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/btn_secondary"
+            android:text="@string/setting_bg_pick"
+            android:textColor="#FFD166"
+            android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/btnClearBg"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/btn_secondary"
+            android:text="@string/setting_bg_clear"
+            android:textColor="#6B7AA3"
+            android:textSize="14sp" />
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:minHeight="32dp" />
+
+        <Button
+            android:id="@+id/btnApply"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:background="@drawable/btn_apply"
+            android:text="@string/btn_apply"
+            android:textColor="#0B1020"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+</ScrollView>

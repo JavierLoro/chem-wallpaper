@@ -1,0 +1,21 @@
+# Gradle
+.gradle/
+build/
+
+# El wrapper SÍ se versiona: sin el jar, ./gradlew no funciona en un clon limpio
+!gradle/wrapper/gradle-wrapper.jar
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+.kotlin/
+
+# Ruta local del SDK: el propio fichero avisa de no versionarlo
+local.properties
+
+# Build nativo (NDK/CMake)
+.cxx/
+
+# Sistema
+Thumbs.db
+.DS_Store
