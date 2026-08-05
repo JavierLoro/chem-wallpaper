@@ -1,0 +1,45 @@
+name: CI
+
+# Comprobación rápida en cada push a main y en cada PR: que compilan tanto el
+# Kotlin como el motor C++ (el NDK es lo que más se rompe en silencio).
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Compilar debug
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Preparar JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Preparar Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      # El runner trae el SDK y el NDK, pero no siempre la versión de CMake que
+      # fija el proyecto (3.22.1). Sin esto AGP falla al configurar el nativo.
+      - name: Instalar CMake 3.22.1
+        run: ${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager "cmake;3.22.1"
+
+      - name: assembleDebug
+        run: ./gradlew assembleDebug --no-daemon
+
+      - name: Lint
+        run: ./gradlew lintDebug --no-daemon
+
+      - name: Guardar informe de lint si falla
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lint-report
+          path: app/build/reports/lint-results-*.html
+          if-no-files-found: ignore

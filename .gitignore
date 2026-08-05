@@ -16,6 +16,10 @@ local.properties
 # Build nativo (NDK/CMake)
 .cxx/
 
+# Claves de firma: NUNCA al repo (en CI van por secreto en base64)
+*.jks
+*.keystore
+
 # Sistema
 Thumbs.db
 .DS_Store

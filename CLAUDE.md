@@ -239,6 +239,41 @@ pantallas.
 - Chequeo rápido de sintaxis del C++ sin Android (con stub de jni.h):
   `g++ -std=c++17 -fsyntax-only -I<stub> app/src/main/cpp/engine.cpp`
 
+## CI y publicación de releases
+
+Dos workflows en `.github/workflows/`:
+
+- **`ci.yml`** — push a main y PRs: `assembleDebug` + `lintDebug`. Instala
+  explícitamente `cmake;3.22.1` con `sdkmanager`: el runner trae SDK y NDK pero
+  no siempre esa versión, y AGP falla al configurar el build nativo sin ella.
+- **`release.yml`** — se dispara con un tag `v*` (o a mano con
+  `workflow_dispatch` sobre un tag existente): compila `assembleRelease`, crea
+  la release con `gh release create --generate-notes --verify-tag` y le adjunta
+  el APK. El mapping de ProGuard se sube como artifact del run, no a la release.
+
+**La versión sale del tag, no del código.** `app/build.gradle.kts` lee
+`-PversionName` / `-PversionCode` con las de siempre (`1.0` / `1`) como
+respaldo; el workflow los deriva del tag: `versionName` = tag sin la `v`,
+`versionCode` = `major*10000 + minor*100 + patch`. No edites `versionCode` a
+mano — un tag y un build local a la vez darían números incoherentes.
+
+**Firma.** El keystore llega por entorno (`KEYSTORE_FILE`, `KEYSTORE_PASSWORD`,
+`KEY_ALIAS`, `KEY_PASSWORD`); en CI, `KEYSTORE_BASE64` se decodifica a un
+fichero temporal del runner. Si `KEYSTORE_FILE` está vacío o ausente,
+`signingConfigs` no crea la config `release` y `signingConfig` queda a `null`:
+**el build no falla, produce un APK sin firmar**. Por eso el paso de renombrar
+busca el `.apk` con `find` en vez de asumir el nombre — AGP lo llama
+`app-release.apk` o `app-release-unsigned.apk` según el caso. Un fallo de
+configuración de secretos se manifiesta como una release con un APK que no se
+puede instalar, no como un workflow en rojo; el workflow deja un `::warning::`.
+
+Secretos necesarios en el repo (Settings → Secrets → Actions):
+`KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`.
+`GITHUB_TOKEN` es automático, pero el job necesita `permissions: contents:
+write` para crear la release.
+
+El `.gitignore` excluye `*.jks` y `*.keystore` — la clave nunca al repo.
+
 ## Ciclo de vida (fuente nº1 de bugs en wallpapers)
 
 La surface se crea/destruye constantemente (bloqueo de pantalla, preview,

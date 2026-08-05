@@ -1,5 +1,7 @@
 # Química Wallpaper
 
+[![CI](https://github.com/JavierLoro/chem-wallpaper/actions/workflows/ci.yml/badge.svg)](https://github.com/JavierLoro/chem-wallpaper/actions/workflows/ci.yml)
+
 Fondo de pantalla animado para Android donde la química pasa de verdad: tocas
 la pantalla, aparecen átomos, y cuando chocan reaccionan y forman compuestos
 siguiendo una tabla de reacciones real.
@@ -75,6 +77,12 @@ Para que la pantalla no acabe siendo una sopa de H₂O y CO₂:
 Los ajustes se aplican en vivo: si los cambias con la vista previa del selector
 de fondos abierta, se ve al instante.
 
+## Instalar
+
+Descarga el APK de la [última release](https://github.com/JavierLoro/chem-wallpaper/releases/latest),
+instálalo (hay que permitir "orígenes desconocidos"), abre la app y pulsa
+**Establecer como fondo de pantalla**.
+
 ## Compilar
 
 Necesitas el SDK de Android con NDK y CMake. Android Studio los instala solo al
@@ -91,10 +99,22 @@ La ruta del SDK sale de `local.properties`, que no está versionado. Si no lo
 tienes, créalo con `sdk.dir=/ruta/a/tu/Android/sdk` (Android Studio lo genera
 al abrir el proyecto).
 
-Una vez instalado: abre la app y pulsa **Establecer como fondo de pantalla**.
-
 - Android 8.0 (API 26) o superior
 - ABIs: `arm64-v8a` y `x86_64`
+
+### Publicar una versión
+
+Empujar un tag `vX.Y.Z` dispara el workflow de release: compila el APK firmado,
+crea la release en GitHub y le adjunta el APK.
+
+```bash
+git tag -a v1.1.0 -m "Descripción de la versión"
+git push origin v1.1.0
+```
+
+El `versionName` y el `versionCode` salen del propio tag, así que no hay que
+tocar `build.gradle.kts` para sacar una versión. Los detalles de la firma están
+en [`CLAUDE.md`](CLAUDE.md#ci-y-publicación-de-releases).
 
 ## Cómo está hecho
 
