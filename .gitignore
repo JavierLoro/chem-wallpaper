@@ -20,6 +20,10 @@ local.properties
 *.jks
 *.keystore
 
+# Excepción: la clave de DEBUG sí se versiona. Sus credenciales son públicas y
+# estándar; sirve para que todas las releases lleven la misma firma.
+!keystore/debug.jks
+
 # Sistema
 Thumbs.db
 .DS_Store

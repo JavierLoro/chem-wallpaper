@@ -257,22 +257,35 @@ respaldo; el workflow los deriva del tag: `versionName` = tag sin la `v`,
 `versionCode` = `major*10000 + minor*100 + patch`. No edites `versionCode` a
 mano — un tag y un build local a la vez darían números incoherentes.
 
-**Firma.** El keystore llega por entorno (`KEYSTORE_FILE`, `KEYSTORE_PASSWORD`,
-`KEY_ALIAS`, `KEY_PASSWORD`); en CI, `KEYSTORE_BASE64` se decodifica a un
-fichero temporal del runner. Si `KEYSTORE_FILE` está vacío o ausente,
-`signingConfigs` no crea la config `release` y `signingConfig` queda a `null`:
-**el build no falla, produce un APK sin firmar**. Por eso el paso de renombrar
-busca el `.apk` con `find` en vez de asumir el nombre — AGP lo llama
-`app-release.apk` o `app-release-unsigned.apk` según el caso. Un fallo de
-configuración de secretos se manifiesta como una release con un APK que no se
-puede instalar, no como un workflow en rojo; el workflow deja un `::warning::`.
+**Firma: por defecto, la clave de debug.** `keystore/debug.jks` está versionado
+a propósito, con las credenciales estándar de Android
+(`android` / `androiddebugkey` / `android`), que no son secretas. El
+`.gitignore` excluye `*.jks` y `*.keystore` y luego lo re-incluye con
+`!keystore/debug.jks`: si añades ese fichero al repo, comprueba que la
+excepción sigue ahí.
 
-Secretos necesarios en el repo (Settings → Secrets → Actions):
-`KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`.
+Está versionado porque el keystore de debug que genera AGP sola vive en
+`~/.android` y **sería distinto en cada runner de CI**: cada release saldría con
+una firma nueva y Android rechazaría instalarla encima de la anterior. Es
+además la misma clave de debug de la máquina de desarrollo, así que los APKs de
+las releases se instalan sobre los builds locales sin desinstalar.
+
+Consecuencias de firmar con debug, si algún día importan: no vale para Play
+Store, y cualquiera puede firmar un APK con esa clave (es pública) — no
+distingue una build oficial de una de un tercero.
+
+Para pasar a una firma de verdad no hay que tocar código: basta con definir
+`KEYSTORE_FILE`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` y `KEY_PASSWORD`. Si están,
+`signingConfigs` crea la config `release` y esta gana; si no, se cae a `debug`.
+En CI el keystore viaja como secreto `KEYSTORE_BASE64` y se decodifica a un
+fichero temporal del runner. Ojo: cambiar de clave rompe las actualizaciones de
+quien ya tenga instalada una versión firmada con debug.
+
+El paso de renombrar busca el `.apk` con `find` en vez de asumir el nombre: AGP
+lo llama `app-release.apk` o `app-release-unsigned.apk` según haya firma o no.
+
 `GITHUB_TOKEN` es automático, pero el job necesita `permissions: contents:
 write` para crear la release.
-
-El `.gitignore` excluye `*.jks` y `*.keystore` — la clave nunca al repo.
 
 ## Ciclo de vida (fuente nº1 de bugs en wallpapers)
 

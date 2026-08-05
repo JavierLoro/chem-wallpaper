@@ -58,15 +58,16 @@ jobs:
           echo "name=$NAME" >> "$GITHUB_OUTPUT"
           echo "code=$CODE" >> "$GITHUB_OUTPUT"
 
-      # El keystore viaja como secreto en base64. Si no está configurado el
-      # workflow no falla: publica un APK sin firmar y lo dice en el resumen.
+      # Keystore de publicación opcional, como secreto en base64. Si no está,
+      # build.gradle.kts firma con la clave de debug versionada en el repo: el
+      # APK se instala igual, simplemente no es una firma de distribución.
       - name: Preparar keystore
         id: keystore
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
         run: |
           if [ -z "$KEYSTORE_BASE64" ]; then
-            echo "::warning::Sin secreto KEYSTORE_BASE64: el APK saldrá SIN FIRMAR y no se podrá instalar."
+            echo "Firmado con la clave de **debug** (sin secreto KEYSTORE_BASE64)." >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
           echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
@@ -83,8 +84,8 @@ jobs:
             -PversionName=${{ steps.version.outputs.name }} \
             -PversionCode=${{ steps.version.outputs.code }}
 
-      # AGP nombra el fichero distinto según esté firmado o no
-      # (app-release.apk / app-release-unsigned.apk): se busca, no se asume.
+      # El nombre lo pone AGP y depende de la firma (app-release.apk /
+      # app-release-unsigned.apk): se busca el fichero, no se asume.
       - name: Renombrar APK
         id: apk
         run: |

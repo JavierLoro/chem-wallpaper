@@ -1,0 +1,4 @@
+# El keystore es binario: sin esto, un clon con core.autocrlf en Windows podría
+# reescribirle saltos de línea y dejarlo ilegible para keytool.
+*.jks binary
+*.keystore binary

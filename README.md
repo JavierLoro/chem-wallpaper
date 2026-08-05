@@ -83,6 +83,9 @@ Descarga el APK de la [última release](https://github.com/JavierLoro/chem-wallp
 instálalo (hay que permitir "orígenes desconocidos"), abre la app y pulsa
 **Establecer como fondo de pantalla**.
 
+Los APKs van firmados con la clave de depuración, no con una de distribución:
+se instalan sin problema, pero no vienen de Play Store ni pretenden hacerlo.
+
 ## Compilar
 
 Necesitas el SDK de Android con NDK y CMake. Android Studio los instala solo al
@@ -113,8 +116,9 @@ git push origin v1.1.0
 ```
 
 El `versionName` y el `versionCode` salen del propio tag, así que no hay que
-tocar `build.gradle.kts` para sacar una versión. Los detalles de la firma están
-en [`CLAUDE.md`](CLAUDE.md#ci-y-publicación-de-releases).
+tocar `build.gradle.kts` para sacar una versión. Se firma con la clave de debug
+versionada en `keystore/` salvo que se configuren los secretos de una clave
+propia; el porqué está en [`CLAUDE.md`](CLAUDE.md#ci-y-publicación-de-releases).
 
 ## Cómo está hecho
 
